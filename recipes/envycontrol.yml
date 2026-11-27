@@ -1,8 +1,0 @@
-type: dnf
-repos:
-  cleanup: true
-  copr:
-    - sunwire/envycontrol
-install:
-  packages:
-    - python3-envycontrol
