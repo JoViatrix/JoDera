@@ -4,21 +4,29 @@ modules:
       cleanup: true
       copr:
         - lionheartp/Hyprland
-        - runesign/iio-hyprland
     install:
       packages:
         - cascadia-mono-nf-fonts
+        - gcc
         - greetd
         - hypridle
         - hyprland
         - hyprlauncher
         - hyprlock
         - hyprpicker
-        - iio-hyprland
         - iio-sensor-proxy
+        - meson
         - NetworkManager-tui
+        - ninja-build
         - tuigreet
         - waybar
+
+  - type: containerfile
+    snippets:
+      - >-
+        RUN git clone --depth 1 https://github.com/JeanSchoeller/iio-hyprland.git /tmp/iio-hyprland &&
+        make -C /tmp/iio-hyprland install &&
+        rm -rf /tmp/iio-hyprland
 
   - type: systemd
     system:
