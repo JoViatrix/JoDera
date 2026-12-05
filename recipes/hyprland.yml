@@ -24,9 +24,12 @@ modules:
   - type: containerfile
     snippets:
       - >-
-        RUN git clone --depth 1 https://github.com/JeanSchoeller/iio-hyprland.git /tmp/iio-hyprland &&
+        RUN dnf install -y dbus-devel &&
+        git clone --depth 1 https://github.com/JeanSchoeller/iio-hyprland.git /tmp/iio-hyprland &&
         make -C /tmp/iio-hyprland install &&
-        rm -rf /tmp/iio-hyprland
+        rm -rf /tmp/iio-hyprland &&
+        dnf remove -y dbus-devel &&
+        dnf clean all
 
   - type: systemd
     system:
