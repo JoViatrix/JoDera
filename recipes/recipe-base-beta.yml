@@ -18,5 +18,7 @@ modules:
   - from-file: common.yml
   - from-file: common-extra.yml
 
+  - from-file: akmod-build.yml
+
   - type: signing
 
