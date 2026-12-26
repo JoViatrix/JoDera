@@ -1,0 +1,16 @@
+modules:
+  - type: akmod_install
+    source: local
+    copr:
+      - asan/acer-modules
+    install:
+      - akmod-acer-wmi-battery
+
+  - type: modules_load
+    source: local
+    load:
+      - acer-wmi-battery
+
+  - type: script
+    snippets:
+      - "echo 'options acer-wmi-battery enable_health_mode=1' > /etc/modprobe.d/acer-wmi-battery.conf"

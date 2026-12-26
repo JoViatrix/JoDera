@@ -6,6 +6,7 @@ configurations:
       - com.blitterstudio.amiberry
       - com.borgbase.Vorta
       - com.makemkv.MakeMKV
+      - com.moonlight_stream.Moonlight
       - com.obsproject.Studio
       - com.obsproject.Studio.Plugin.OBSVkCapture
       - com.orcaslicer.OrcaSlicer

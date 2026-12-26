@@ -14,8 +14,7 @@ modules:
   - from-file: sunshine.yml
   - from-file: qemu.yml
 
-  - type: script
-    scripts:
-      - acer-wmi-battery.sh
+  - from-file: acer-wmi-battery.yml
+  - from-file: akmod-build.yml
 
   - type: signing

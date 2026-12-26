@@ -1,0 +1,19 @@
+modules:
+  - type: akmod_install
+    source: local
+    repos:
+      - https://negativo17.org/repos/fedora-multimedia.repo
+    install:
+      # xpadneo requires the two others
+      - akmod-xpadneo
+      - akmod-xone
+      - akmod-xpad-noone
+
+  - type: modules_load
+    source: local
+    load:
+      - hid_xpadneo
+
+  - type: script
+    snippets:
+      - "ln -sf xow_dongle.bin /usr/lib/firmware/xone_dongle_02fe.bin"

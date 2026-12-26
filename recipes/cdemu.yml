@@ -1,7 +1,15 @@
 modules:
-  - type: script
-    scripts:
-      - vhba.sh
+  - type: akmod_install
+    source: local
+    copr:
+      - rok/cdemu
+    install:
+      - akmod-vhba
+
+  - type: modules_load
+    source: local
+    load:
+      - vhba
 
   - type: dnf
     repos:

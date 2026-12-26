@@ -27,13 +27,13 @@ jobs:
       matrix:
         recipe:
           - recipe-base.yml
-          - recipe-base-nvidia-legacy.yml
           - recipe-base-nvidia-open.yml
-          - recipe-lite.yml
-          - recipe-joderaland.yml
     steps:
       - name: Build base Images
         uses: blue-build/github-action@v1.12
+        env:
+          # private key (PEM) used to sign the kernel modules, see modules/akmod_build
+          KMOD_SIGNING_KEY: ${{ secrets.KMOD_SIGNING_KEY }}
         with:
           recipe: ${{ matrix.recipe }}
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
@@ -57,9 +57,15 @@ jobs:
         recipe:
           - recipe.yml
           - recipe-nvidia.yml
+          - recipe-base-nvidia-legacy.yml
+          - recipe-lite.yml
+          - recipe-joderaland.yml
     steps:
       - name: Build Custom Images
         uses: blue-build/github-action@v1.12
+        env:
+          # private key (PEM) used to sign the kernel modules, see modules/akmod_build
+          KMOD_SIGNING_KEY: ${{ secrets.KMOD_SIGNING_KEY }}
         with:
           recipe: ${{ matrix.recipe }}
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}

@@ -1,0 +1,10 @@
+# Rebuilds and signs all the akmod-* packages installed before it.
+# Call it once per image, after the last akmod is installed.
+type: akmod_build
+source: local
+secrets:
+  - type: env
+    name: KMOD_SIGNING_KEY
+    mount:
+      type: file
+      destination: /tmp/secrets/kmod-signing.key

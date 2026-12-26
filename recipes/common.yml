@@ -48,7 +48,8 @@ modules:
     scripts:
       - heroic.sh
       - quarto.sh
-      - xpadneo.sh
+
+  - from-file: xbox-controllers.yml
 
   - from-file: omnissa-horizon.yml
 

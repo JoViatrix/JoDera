@@ -54,5 +54,7 @@ modules:
           - io.github.aarudps.Aaru
           - io.github.speed47.dvdisaster
 
+  - from-file: akmod-build.yml
+
   - type: signing
 

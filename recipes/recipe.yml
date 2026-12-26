@@ -13,9 +13,6 @@ modules:
   - from-file: winboat.yml
   - from-file: sunshine.yml
   - from-file: qemu.yml
-  - type: script
-    scripts:
-      - xone.sh
   - from-file: rocm.yml
 
   - type: signing
