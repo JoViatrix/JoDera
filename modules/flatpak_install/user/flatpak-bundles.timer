@@ -1,0 +1,8 @@
+[Unit]
+Description=Synchronize user Flatpak bundles with the image
+
+[Timer]
+OnStartupSec=30s
+
+[Install]
+WantedBy=timers.target

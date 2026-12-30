@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Make the installed Flatpak bundles match the list of the image, see the
+# flatpak_install module. Only bundles installed by this script are ever removed.
+#
+# Usage: flatpak-bundles system|user
+
+set -uo pipefail
+
+SCOPE="$1"
+SOURCES="/usr/share/flatpak-bundles/${SCOPE}"
+# What this script has installed: one file per app, holding its checksum
+case "$SCOPE" in
+  system) STATE="/var/lib/flatpak-bundles" ;;
+  user) STATE="${XDG_STATE_HOME:-$HOME/.local/state}/flatpak-bundles" ;;
+  *) echo "Usage: $0 system|user" >&2; exit 2 ;;
+esac
+
+mkdir -p "$STATE"
+TMP="$(mktemp -d /var/tmp/flatpak-bundles.XXXXXX)" || exit 1
+trap 'rm -rf "$TMP"' EXIT
+shopt -s nullglob
+failed=0
+
+installed() { flatpak info "--${SCOPE}" "$1" &>/dev/null; }
+
+install_bundle() {
+  local id="$1" sum="$2" url="$3" options=()
+
+  curl -fsSL --retry 3 -o "${TMP}/${id}.flatpak" "$url" || return 1
+  if ! sha256sum --quiet -c - <<<"${sum}  ${TMP}/${id}.flatpak"; then
+    echo "${url} has changed since the image was built" >&2
+    return 1
+  fi
+
+  # A bundle only holds the app: its runtime comes from Flathub
+  flatpak remote-add "--${SCOPE}" --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+  # flatpak refuses to replace an app without --reinstall, which keeps its data
+  installed "$id" && options=(--reinstall)
+  flatpak install "--${SCOPE}" --noninteractive "${options[@]}" --bundle "${TMP}/${id}.flatpak"
+}
+
+### Uninstall what is no longer listed
+for file in "$STATE"/*; do
+  id="$(basename "$file")"
+  [[ -e "${SOURCES}/${id}.source" ]] && continue
+
+  echo "Uninstalling ${id}"
+  if ! installed "$id" || flatpak uninstall "--${SCOPE}" --noninteractive "$id"; then
+    rm -f "$file"
+  else
+    echo "Uninstalling ${id} failed" >&2
+    failed=1
+  fi
+done
+
+### Install what is missing or has changed
+for file in "$SOURCES"/*.source; do
+  id="$(basename "$file" .source)"
+  read -r sum url < "$file"
+  [[ "$(cat "${STATE}/${id}" 2>/dev/null)" == "$sum" ]] && installed "$id" && continue
+
+  echo "Installing ${id} from ${url}"
+  if install_bundle "$id" "$sum" "$url"; then
+    echo "$sum" > "${STATE}/${id}"
+  else
+    echo "Installing ${id} failed" >&2
+    failed=1
+  fi
+  rm -f "${TMP}/${id}.flatpak"
+done
+
+exit "$failed"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Synchronize user Flatpak bundles with the image
+# Not for the users of login screens and services
+ConditionUser=!@system
+StartLimitIntervalSec=1h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/flatpak-bundles user
+# No network yet, for example
+Restart=on-failure
+RestartSec=2min

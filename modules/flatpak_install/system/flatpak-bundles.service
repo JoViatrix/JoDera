@@ -1,0 +1,13 @@
+[Unit]
+Description=Synchronize Flatpak bundles with the image
+Wants=network-online.target
+After=network-online.target system-flatpak-setup.service
+StartLimitIntervalSec=1h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/flatpak-bundles system
+# No network yet, for example
+Restart=on-failure
+RestartSec=2min
