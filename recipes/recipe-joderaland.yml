@@ -34,8 +34,6 @@ modules:
   - from-file: hyprland.yml
   - from-file: common.yml
 
-  - from-file: flatpak-defaults.yml
-
   - type: kargs
     arch: x86_64, aarch64
     kargs:
